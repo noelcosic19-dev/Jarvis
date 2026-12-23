@@ -1,0 +1,9 @@
+{
+  "name": "J.A.R.V.I.S. Personal Control Center",
+  "short_name": "JARVIS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08111c",
+  "theme_color": "#08111c",
+  "icons": []
+}

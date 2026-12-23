@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111c">
+  <title>J.A.R.V.I.S. — Personal Control Center</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="reactor">◈</div><div><b>J.A.R.V.I.S.</b><small>PERSONAL CONTROL SYSTEM</small></div></div>
+      <div class="system-state"><span class="pulse"></span> SYSTEM ONLINE</div>
+      <nav id="nav">
+        <button class="nav active" data-view="overview">◫ <span>Übersicht</span></button>
+        <button class="nav" data-view="tasks">☷ <span>Aufgaben</span></button>
+        <button class="nav" data-view="calendar">▦ <span>Termine</span></button>
+        <button class="nav" data-view="goals">◎ <span>Ziele</span></button>
+        <button class="nav" data-view="notes">▤ <span>Notizen</span></button>
+        <button class="nav" data-view="assistant">✧ <span>JARVIS-KI</span></button>
+      </nav>
+      <div class="sidebar-foot">CORE VERSION 0.1<br><span>LOCAL MODE · NO API COSTS</span></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><span class="eyebrow">PERSONAL COMMAND CENTER</span><h1 id="page-title">Übersicht</h1></div>
+        <div class="top-right"><span class="date" id="today"></span><span class="avatar">N</span></div>
+      </header>
+
+      <section id="view-overview" class="view active">
+        <div class="hero">
+          <div><span class="eyebrow cyan">GUTEN TAG. SYSTEM BEREIT.</span><h2>Was steht heute an?</h2><p>Deine Projekte. Deine Ziele. Ein zentraler Ort für alles.</p></div>
+          <div class="orb"><div class="orb-core">J</div></div>
+        </div>
+        <div class="stats">
+          <article class="stat"><label>OFFENE AUFGABEN</label><strong id="open-count">0</strong><small>Zu erledigen</small></article>
+          <article class="stat"><label>ERLEDIGT</label><strong id="done-count">0</strong><small>Abgeschlossen</small></article>
+          <article class="stat"><label>ANSTEHENDE TERMINE</label><strong id="event-count">0</strong><small>Gespeichert</small></article>
+          <article class="stat"><label>HAUPTZIEL</label><strong id="goal-percent">0%</strong><small>Fortschritt</small></article>
+        </div>
+        <div class="two-col">
+          <article class="panel"><div class="panel-head"><h3>Aufgaben im Fokus</h3><button class="text-btn" data-goto="tasks">Alle ansehen ↗</button></div><div id="overview-tasks" class="stack empty">Noch keine Aufgaben eingetragen.</div></article>
+          <article class="panel"><div class="panel-head"><h3>Nächste Termine</h3><button class="text-btn" data-goto="calendar">Kalender ↗</button></div><div id="overview-events" class="stack empty">Noch keine Termine eingetragen.</div></article>
+        </div>
+        <article class="panel progress-panel"><div class="panel-head"><h3>Projektfortschritt</h3><strong id="progress-label">0%</strong></div><div class="progress"><span id="progress-bar"></span></div><small id="progress-sub">Erledigte Aufgaben im Verhältnis zu allen Aufgaben</small></article>
+      </section>
+
+      <section id="view-tasks" class="view">
+        <div class="section-intro"><div><span class="eyebrow cyan">MISSION CONTROL</span><h2>Aufgabenverwaltung</h2><p>Prioritäten setzen und Fortschritt sichtbar machen.</p></div></div>
+        <form id="task-form" class="entry-row"><input id="task-input" required maxlength="120" placeholder="Neue Aufgabe eingeben …"><select id="task-priority"><option>Normal</option><option>Hoch</option><option>Niedrig</option></select><button class="primary">＋ Hinzufügen</button></form>
+        <div id="task-list" class="stack"></div>
+      </section>
+
+      <section id="view-calendar" class="view">
+        <div class="section-intro"><div><span class="eyebrow cyan">SCHEDULE</span><h2>Termine</h2><p>Deadlines, Meetings und wichtige Ereignisse.</p></div></div>
+        <form id="event-form" class="form-grid">
+          <input id="event-name" required maxlength="100" placeholder="Terminname">
+          <input id="event-date" type="datetime-local" required>
+          <select id="event-type"><option>Termin</option><option>Deadline</option><option>Meeting</option><option>Erinnerung</option></select>
+          <button class="primary">＋ Termin speichern</button>
+        </form>
+        <div id="event-list" class="stack"></div>
+      </section>
+
+      <section id="view-goals" class="view">
+        <div class="section-intro"><div><span class="eyebrow cyan">TARGET ACQUISITION</span><h2>Ziele</h2><p>Definiere, worauf du hinarbeitest.</p></div></div>
+        <form id="goal-form" class="panel goal-form"><label for="goal-name">Hauptziel</label><input id="goal-name" maxlength="120" placeholder="z. B. JARVIS Version 1 fertigstellen"><label for="goal-range">Fortschritt <b id="goal-value">0%</b></label><input id="goal-range" type="range" min="0" max="100" step="5" value="0"><button class="primary">Ziel aktualisieren</button></form>
+      </section>
+
+      <section id="view-notes" class="view">
+        <div class="section-intro"><div><span class="eyebrow cyan">KNOWLEDGE STORAGE</span><h2>Notizen</h2><p>Ideen und wichtige Informationen festhalten.</p></div></div>
+        <form id="note-form" class="panel"><textarea id="note-input" required maxlength="1500" rows="4" placeholder="Notiz, Idee oder Projektinformation …"></textarea><button class="primary">Notiz speichern</button></form>
+        <div id="note-list" class="stack"></div>
+      </section>
+
+      <section id="view-assistant" class="view">
+        <div class="section-intro"><div><span class="eyebrow cyan">LOCAL COMMAND ENGINE</span><h2>JARVIS-Assistent</h2><p>Ein einfacher lokaler Befehls-Kern. Er verarbeitet Aufgaben und Notizen ohne externe KI-API.</p></div><span class="tag">LOCAL BRAIN · V0.1</span></div>
+        <div class="chat panel"><div id="chat-log" class="chat-log"><div class="bubble jarvis"><b>JARVIS</b><br>System bereit. Du kannst zum Beispiel sagen: „Erstelle Aufgabe Podcast fertigstellen mit hoher Priorität“ oder „Zeige meine Aufgaben“.</div></div>
+          <form id="chat-form" class="chat-entry"><input id="chat-input" autocomplete="off" placeholder="Nachricht an JARVIS …"><button class="primary">Senden</button></form>
+        </div>
+        <div class="panel"><h3>Verfügbare Befehle</h3><div class="command-list"><span>„Erstelle Aufgabe …“</span><span>„Zeige meine Aufgaben“</span><span>„Erstelle Notiz …“</span><span>„Wie ist mein Fortschritt?“</span><span>„Zeige meine Termine“</span></div></div>
+      </section>
+
+      <footer>J.A.R.V.I.S. CORE · LOCAL-FIRST · DEINE DATEN BLEIBEN IN DIESEM BROWSER</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
